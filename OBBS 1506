@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>OBBS 2026 · Dashboard de Inscrições</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Work+Sans:wght@300;400;600&display=swap" rel="stylesheet"/>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+body{background:#F4F5F8;font-family:'Work Sans',sans-serif;color:#161A32;}
+select,button,input{font-family:'Work Sans',sans-serif;}
+.topbar{background:#161A32;padding:0 24px;display:flex;align-items:center;justify-content:space-between;height:52px;}
+.topbar-title{color:#fff;font-family:'Poppins',sans-serif;font-weight:700;font-size:15px;}
+.topbar-sub{color:#8890A6;font-size:12px;margin-left:8px;}
+.badge{font-size:11px;font-weight:700;border-radius:20px;padding:3px 12px;color:#fff;}
+.filterbar{background:#fff;border-bottom:1px solid #E8EAF0;padding:10px 24px;display:flex;gap:12px;align-items:center;flex-wrap:wrap;}
+.filterbar label{font-size:11px;color:#8890A6;}
+.filterbar select{font-size:12px;padding:5px 10px;border-radius:8px;border:1.5px solid #E8EAF0;color:#161A32;background:#fff;cursor:pointer;}
+.tabs{background:#fff;border-bottom:1px solid #E8EAF0;padding:0 24px;display:flex;}
+.tab-btn{font-size:13px;padding:12px 20px;border:none;border-bottom:2px solid transparent;background:none;cursor:pointer;color:#8890A6;font-weight:400;font-family:'Work Sans',sans-serif;}
+.tab-btn.active{color:#161A32;font-weight:600;border-bottom-color:#161A32;}
+.main{padding:20px 24px;max-width:1300px;margin:0 auto;}
+.kpi-row{display:flex;gap:12px;margin-bottom:16px;flex-wrap:wrap;}
+.kpi{background:#fff;border-radius:14px;padding:18px 20px;border-left:4px solid #ccc;box-shadow:0 2px 10px rgba(22,26,50,.07);flex:1;min-width:120px;}
+.kpi-label{font-size:10px;color:#8890A6;text-transform:uppercase;letter-spacing:1px;margin-bottom:3px;}
+.kpi-value{font-size:26px;font-weight:700;font-family:'Poppins',sans-serif;line-height:1.1;}
+.kpi-sub{font-size:11px;color:#8890A6;margin-top:3px;}
+.row{display:flex;gap:12px;margin-bottom:12px;flex-wrap:wrap;}
+.card{background:#fff;border-radius:14px;padding:20px;box-shadow:0 2px 10px rgba(22,26,50,.07);flex:1;min-width:260px;}
+.card-title{font-size:13px;font-weight:600;font-family:'Poppins',sans-serif;margin-bottom:14px;display:flex;justify-content:space-between;align-items:center;}
+svg text{font-family:'Work Sans',sans-serif;}
+.progress-wrap{margin-bottom:14px;}
+.progress-label{display:flex;justify-content:space-between;margin-bottom:4px;font-size:11px;}
+.progress-track{height:10px;background:#E8EAF0;border-radius:6px;overflow:hidden;}
+.progress-fill{height:100%;border-radius:6px;transition:width .5s;}
+.progress-meta{display:flex;justify-content:space-between;margin-top:3px;font-size:11px;}
+.info-box{margin-top:16px;padding:12px 14px;background:#F0F7FF;border-radius:10px;font-size:12px;line-height:1.7;}
+table{width:100%;border-collapse:collapse;font-size:12px;}
+th{padding:8px 10px;text-align:left;color:#8890A6;font-weight:600;font-size:11px;white-space:nowrap;background:#F4F5F8;}
+th.right,td.right{text-align:right;}
+td{padding:7px 10px;border-bottom:1px solid #E8EAF0;}
+tr:nth-child(even) td{background:#FAFBFC;}
+.tag{font-size:10px;padding:2px 8px;border-radius:10px;font-weight:600;display:inline-block;}
+.top10-item{display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:8px;margin-bottom:6px;}
+.search-input{font-size:12px;padding:6px 12px;border-radius:8px;border:1.5px solid #E8EAF0;outline:none;width:220px;}
+.clear-btn{font-size:11px;color:#E74E37;background:none;border:1px solid #E74E37;border-radius:8px;padding:5px 12px;cursor:pointer;margin-left:auto;}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div style="display:flex;align-items:center;gap:10px;">
+    <span style="font-size:18px;">🧬</span>
+    <span class="topbar-title">OBBS 2026</span>
+    <span class="topbar-sub">· Dashboard de Inscrições</span>
+  </div>
+  <div style="display:flex;align-items:center;gap:12px;">
+    <span class="badge" id="countdown-badge"></span>
+    <span style="color:#8890A6;font-size:11px;" id="update-label"></span>
+  </div>
+</div>
+
+<div class="filterbar">
+  <label>ESTADO</label>
+  <select id="filter-estado"><option value="Todos">Todos</option></select>
+  <label>TIPO</label>
+  <select id="filter-dep"><option value="Todos">Todos</option></select>
+  <label>ETAPA</label>
+  <select id="filter-etapa">
+    <option value="Todos">Todas</option>
+    <option value="Fundamental">Ensino Fundamental</option>
+    <option value="Médio">Ensino Médio</option>
+  </select>
+  <button class="clear-btn" id="clear-btn" style="display:none;">✕ Limpar filtros</button>
+</div>
+
+<div class="tabs">
+  <button class="tab-btn active" data-tab="overview">Visão Geral</button>
+  <button class="tab-btn" data-tab="tabela">Tabela de Escolas</button>
+</div>
+
+<div class="main">
+  <div class="kpi-row" id="kpi-row"></div>
+  <div id="tab-overview"></div>
+  <div id="tab-tabela" style="display:none;"></div>
+  <div style="text-align:center;margin-top:16px;color:#8890A6;font-size:10px;" id="footer"></div>
+</div>
+
+<script>
+const C={navy:"#161A32",blue:"#437FB7",red:"#E74E37",orange:"#F3A54C",white:"#FFFFFF",gray:"#F4F5F8",muted:"#8890A6",green:"#2D7A4F",light:"#E8EAF0"};
+const ENCERRAMENTO="31/07/2026";
+const ATUALIZACAO="15/06/2026";
+
+const RAW=[
+  ["20/05","Maranhão","Pública (Estadual)","Colégio Militar Tiradentes III","Médio",3],
+  ["20/05","Minas Gerais","Pública (Municipal)","FUNEC Unidade CENTEC","Médio",7],
+  ["20/05","Piauí","Pública (Estadual)","CETI Aurora Barbosa de Oliveira","Médio",12],
+  ["21/05","Maranhão","Pública (Estadual)","IEMA Pleno Carutapera","Médio",455],
+  ["22/05","Paraná","Privada","Colégio Senhora de Fátima","Médio",2],
+  ["25/05","Maranhão","Pública (Estadual)","IEMA Prof.ª Graça Saraiva Barroso","Médio",7],
+  ["26/05","Piauí","Pública (Estadual)","CETI Escola Família Agrícola Baixão do Carlos","Médio",65],
+  ["28/05","Ceará","Pública (Estadual)","EEMTI Tiradentes","Médio",1],
+  ["28/05","Piauí","Pública (Estadual)","CETI Professor Antonio Tarciso Pereira e Silva","Médio",18],
+  ["28/05","Amazonas","Pública (Estadual)","Escola Estadual Maria Calderaro","Médio",1],
+  ["29/05","Rio de Janeiro","Privada","Colégio pH","Fundamental e Médio",1],
+  ["04/06","Ceará","Pública (Municipal)","EEFTI Professora Maria Heraclides Lucena Miranda","Fundamental",68],
+];
+
+const ALL_ROWS=RAW.map(([data,estado,dep,escola,etapa,total])=>{
+  return{data,estado,dep,escola,etapa,tipo:dep.startsWith("Privada")?"Privada":"Pública",total};
+});
+
+// State
+let filterEstado="Todos",filterDep="Todos",filterEtapa="Todos",search="",activeTab="overview";
+
+function getRows(){
+  let r=ALL_ROWS;
+  if(filterEstado!=="Todos")r=r.filter(x=>x.estado===filterEstado);
+  if(filterDep!=="Todos")r=r.filter(x=>x.dep===filterDep);
+  if(filterEtapa!=="Todos")r=r.filter(x=>x.etapa.includes(filterEtapa));
+  return r;
+}
+
+// SVG helpers
+function svgBar(data,opts){
+  const{w=600,h=220,color=C.blue,horizontal=false,selectedName=null,onClickData=null}=opts||{};
+  if(!data.length)return'<svg></svg>';
+  const max=Math.max(...data.map(d=>d.value));
+  const PAD={t:10,r:40,b:30,l:horizontal?150:40};
+  const W=w-PAD.l-PAD.r,H=h-PAD.t-PAD.b;
+  let bars="",labels="",grid="";
+
+  if(horizontal){
+    const bh=Math.min(22,H/data.length-4);
+    const gap=(H/data.length);
+    data.forEach((d,i)=>{
+      const bw=max>0?(d.value/max)*W:0;
+      const y=PAD.t+i*gap+(gap-bh)/2;
+      const fill=selectedName===d.name?C.orange:(i===0?C.navy:C.blue);
+      const cursor=onClickData?"cursor:pointer":"";
+      bars+=`<rect x="${PAD.l}" y="${y}" width="${bw}" height="${bh}" rx="4" fill="${fill}" style="${cursor}" data-name="${d.name}"/>`;
+      labels+=`<text x="${PAD.l-6}" y="${y+bh/2+4}" text-anchor="end" font-size="11" fill="${C.navy}" font-weight="600">${d.name}</text>`;
+      labels+=`<text x="${PAD.l+bw+5}" y="${y+bh/2+4}" font-size="11" fill="${C.muted}">${d.value.toLocaleString("pt-BR")}</text>`;
+    });
+    [0,.25,.5,.75,1].forEach(p=>{
+      const x=PAD.l+p*W;
+      grid+=`<line x1="${x}" y1="${PAD.t}" x2="${x}" y2="${PAD.t+H}" stroke="#F0F0F5" stroke-width="1"/>`;
+      grid+=`<text x="${x}" y="${PAD.t+H+14}" text-anchor="middle" font-size="10" fill="${C.muted}">${Math.round(max*p).toLocaleString("pt-BR")}</text>`;
+    });
+  } else {
+    const bw=Math.min(60,W/data.length-8);
+    const gap=W/data.length;
+    [0,.25,.5,.75,1].forEach(p=>{
+      const y=PAD.t+H*(1-p);
+      grid+=`<line x1="${PAD.l}" y1="${y}" x2="${PAD.l+W}" y2="${y}" stroke="#F0F0F5" stroke-width="1"/>`;
+      if(p>0)grid+=`<text x="${PAD.l-4}" y="${y+4}" text-anchor="end" font-size="10" fill="${C.muted}">${Math.round(max*p).toLocaleString("pt-BR")}</text>`;
+    });
+    data.forEach((d,i)=>{
+      const bh=max>0?(d.value/max)*H:0;
+      const x=PAD.l+i*gap+(gap-bw)/2;
+      const y=PAD.t+H-bh;
+      const COLORS=[C.navy,C.blue,C.orange,C.red,C.green];
+      bars+=`<rect x="${x}" y="${y}" width="${bw}" height="${bh}" rx="4" fill="${COLORS[i%COLORS.length]}"/>`;
+      labels+=`<text x="${x+bw/2}" y="${PAD.t+H+18}" text-anchor="middle" font-size="11" fill="${C.muted}">${d.name}</text>`;
+      labels+=`<text x="${x+bw/2}" y="${y-4}" text-anchor="middle" font-size="10" fill="${C.navy}">${d.value.toLocaleString("pt-BR")}</text>`;
+    });
+  }
+  return`<svg viewBox="0 0 ${w} ${h}" width="100%" style="overflow:visible;">${grid}${bars}${labels}</svg>`;
+}
+
+function svgLine(data,opts){
+  const{w=600,h=200,color=C.blue,refLine=null,refLabel=""}=opts||{};
+  if(!data.length)return'<svg></svg>';
+  const max=Math.max(...data.map(d=>d.value),refLine||0)*1.05;
+  const PAD={t:20,r:20,b:40,l:50};
+  const W=w-PAD.l-PAD.r,H=h-PAD.t-PAD.b;
+  const px=(i)=>PAD.l+i*(W/(data.length-1||1));
+  const py=(v)=>PAD.t+H-(v/max)*H;
+  let points=data.map((d,i)=>`${px(i)},${py(d.value)}`).join(" ");
+  let grid="",xlabels="",ref="";
+  [0,.25,.5,.75,1].forEach(p=>{
+    const y=PAD.t+H*(1-p);
+    grid+=`<line x1="${PAD.l}" y1="${y}" x2="${PAD.l+W}" y2="${y}" stroke="#F0F0F5" stroke-width="1"/>`;
+    grid+=`<text x="${PAD.l-4}" y="${y+4}" text-anchor="end" font-size="10" fill="${C.muted}">${Math.round(max*p).toLocaleString("pt-BR")}</text>`;
+  });
+  data.forEach((d,i)=>{
+    if(i%4===0||i===data.length-1){
+      xlabels+=`<text x="${px(i)}" y="${PAD.t+H+24}" text-anchor="middle" font-size="9" fill="${C.muted}" transform="rotate(-30,${px(i)},${PAD.t+H+24})">${d.name}</text>`;
+    }
+  });
+  if(refLine!=null){
+    const ry=py(refLine);
+    ref+=`<line x1="${PAD.l}" y1="${ry}" x2="${PAD.l+W}" y2="${ry}" stroke="${C.red}" stroke-width="1.5" stroke-dasharray="6,3"/>`;
+    ref+=`<text x="${PAD.l+W}" y="${ry-4}" text-anchor="end" font-size="10" fill="${C.red}">${refLabel}</text>`;
+  }
+  return`<svg viewBox="0 0 ${w} ${h}" width="100%" style="overflow:visible;">${grid}${ref}<polyline points="${points}" fill="none" stroke="${color}" stroke-width="2.5" stroke-linejoin="round"/>${xlabels}</svg>`;
+}
+
+function svgPie(data,colors,w=260,h=180){
+  const cx=w/2,cy=h/2-10,r=Math.min(w,h)/2-30,ri=r*0.4;
+  const total=data.reduce((s,d)=>s+d.value,0);
+  if(!total)return'<svg></svg>';
+  let path="",legend="";
+  let angle=-Math.PI/2;
+  data.forEach((d,i)=>{
+    const slice=(d.value/total)*2*Math.PI;
+    const x1=cx+r*Math.cos(angle),y1=cy+r*Math.sin(angle);
+    const x2=cx+r*Math.cos(angle+slice),y2=cy+r*Math.sin(angle+slice);
+    const xi1=cx+ri*Math.cos(angle),yi1=cy+ri*Math.sin(angle);
+    const xi2=cx+ri*Math.cos(angle+slice),yi2=cy+ri*Math.sin(angle+slice);
+    const lg=slice>Math.PI?1:0;
+    const pct=Math.round((d.value/total)*100);
+    const lx=cx+(r+15)*Math.cos(angle+slice/2),ly=cy+(r+15)*Math.sin(angle+slice/2);
+    path+=`<path d="M${xi1},${yi1} L${x1},${y1} A${r},${r} 0 ${lg},1 ${x2},${y2} L${xi2},${yi2} A${ri},${ri} 0 ${lg},0 ${xi1},${yi1}" fill="${colors[i%colors.length]}"/>`;
+    if(pct>5)path+=`<text x="${lx}" y="${ly}" text-anchor="middle" font-size="11" fill="#fff" font-weight="600">${pct}%</text>`;
+    legend+=`<rect x="4" y="${h-20+i*16}" width="10" height="10" rx="2" fill="${colors[i%colors.length]}"/>`;
+    legend+=`<text x="18" y="${h-12+i*16}" font-size="11" fill="${C.muted}">${d.name}: <tspan font-weight="600" fill="${C.navy}">${d.value.toLocaleString("pt-BR")}</tspan></text>`;
+    angle+=slice;
+  });
+  return`<svg viewBox="0 0 ${w} ${h+data.length*16}" width="100%">${path}${legend}</svg>`;
+}
+
+function progressBar(label,current,meta,color){
+  const pct=Math.min(100,(current/meta)*100);
+  const faltam=Math.max(0,meta-current);
+  return`<div class="progress-wrap">
+    <div class="progress-label"><span style="color:${C.muted};text-transform:uppercase;letter-spacing:1px;">${label}</span><span style="font-weight:700;color:${pct>=100?C.green:C.navy};">${pct.toFixed(1)}%</span></div>
+    <div class="progress-track"><div class="progress-fill" style="width:${pct}%;background:${pct>=100?C.green:color};"></div></div>
+    <div class="progress-meta"><span style="font-weight:600;">${current.toLocaleString("pt-BR")} inscritos</span><span style="color:${C.muted};">meta: ${meta.toLocaleString("pt-BR")} · faltam ${faltam.toLocaleString("pt-BR")}</span></div>
+  </div>`;
+}
+
+function diasRestantes(){
+  const enc=new Date(2026,6,31);
+  return Math.max(0,Math.ceil((enc-new Date())/(864e5)));
+}
+
+function buildTimeline(rows){
+  const order=["20/05","21/05","22/05","25/05","26/05","28/05","29/05","04/06"];
+  const byDate={};order.forEach(d=>byDate[d]=0);
+  rows.forEach(r=>{if(byDate[r.data]!==undefined)byDate[r.data]+=r.total;});
+  const daily=Object.entries(byDate).filter(([,v])=>v>0).map(([name,value])=>({name,value}));
+  let cum=0;
+  const cumul=daily.map(d=>{cum+=d.value;return{name:d.name,value:cum};});
+  return{daily,cumul};
+}
+
+function render(){
+  const rows=getRows();
+  const totalInsc=rows.reduce((s,r)=>s+r.total,0);
+  const nEstados=new Set(rows.map(r=>r.estado)).size;
+  const totalPub=rows.filter(r=>r.tipo==="Pública").reduce((s,r)=>s+r.total,0);
+  const totalPriv=rows.filter(r=>r.tipo==="Privada").reduce((s,r)=>s+r.total,0);
+  const dias=diasRestantes();
+
+  const badgeColor=dias<=7?C.red:dias<=14?C.orange:C.green;
+  document.getElementById("countdown-badge").style.background=badgeColor;
+  document.getElementById("countdown-badge").textContent=`⏱ ${dias} dias para encerrar · ${ENCERRAMENTO}`;
+  document.getElementById("update-label").textContent=`Atualizado em ${ATUALIZACAO}`;
+
+  const kpis=[
+    {label:"Total de Inscritos",value:totalInsc.toLocaleString("pt-BR"),accent:C.navy,sub:`${rows.length} escolas deferidas`},
+    {label:"Escolas Públicas",value:rows.filter(r=>r.tipo==="Pública").length,accent:C.blue,sub:`${totalPub.toLocaleString("pt-BR")} inscritos`},
+    {label:"Escolas Privadas",value:rows.filter(r=>r.tipo==="Privada").length,accent:C.orange,sub:`${totalPriv.toLocaleString("pt-BR")} inscritos`},
+    {label:"Estados",value:nEstados,accent:C.red,sub:""},
+    {label:"Dias restantes",value:dias,accent:dias<=14?C.red:C.green,sub:`Encerra em ${ENCERRAMENTO}`},
+  ];
+  document.getElementById("kpi-row").innerHTML=kpis.map(k=>`
+    <div class="kpi" style="border-left-color:${k.accent};">
+      <div class="kpi-label">${k.label}</div>
+      <div class="kpi-value">${k.value}</div>
+      ${k.sub?`<div class="kpi-sub">${k.sub}</div>`:""}
+    </div>`).join("");
+
+  const sumBy=(key)=>{
+    const m={};rows.forEach(r=>{m[r[key]]=(m[r[key]]||0)+r.total;});
+    return Object.entries(m).map(([name,value])=>({name,value})).sort((a,b)=>b.value-a.value);
+  };
+  // Etapa data (Fundamental x Médio) — split combined entries
+  const etapaTotals={Fundamental:0,Médio:0};
+  rows.forEach(r=>{
+    if(r.etapa.includes("Fundamental"))etapaTotals.Fundamental+=r.total;
+    if(r.etapa.includes("Médio"))etapaTotals.Médio+=r.total;
+  });
+  const etapaData=[
+    {name:"Fundamental",value:etapaTotals.Fundamental},
+    {name:"Médio",value:etapaTotals.Médio},
+  ].filter(d=>d.value>0);
+  const estadoData=sumBy("estado").slice(0,15);
+  const depData=sumBy("dep");
+  const pubPriv=[{name:"Pública",value:totalPub},{name:"Privada",value:totalPriv}];
+  const{daily,cumul}=buildTimeline(rows);
+
+  const escolaMap={};
+  rows.forEach(r=>{
+    const k=r.escola+"|"+r.estado;
+    if(!escolaMap[k])escolaMap[k]={escola:r.escola,estado:r.estado,tipo:r.tipo,total:0};
+    escolaMap[k].total+=r.total;
+  });
+  const top10=Object.values(escolaMap).sort((a,b)=>b.total-a.total).slice(0,10);
+
+  if(activeTab==="overview"){
+    document.getElementById("tab-overview").innerHTML=`
+      <div class="card" style="margin-bottom:12px;">
+        <div class="card-title">Evolução de Inscrições
+          <span style="font-size:11px;color:${C.muted};">Encerra: <strong style="color:${C.red};">${ENCERRAMENTO}</strong></span>
+        </div>
+        ${svgLine(cumul,{w:900,h:200,color:C.blue})}
+      </div>
+      <div class="row">
+        <div class="card" style="max-width:290px;">
+          <div class="card-title">Pública × Privada</div>
+          ${svgPie(pubPriv,[C.blue,C.orange])}
+        </div>
+        <div class="card">
+          <div class="card-title">Por Etapa de Ensino</div>
+          ${svgBar(etapaData,{w:500,h:200})}
+        </div>
+        <div class="card" style="max-width:260px;">
+          <div class="card-title">Dependência Administrativa</div>
+          ${svgPie(depData,[C.navy,C.blue,C.orange,C.red])}
+        </div>
+      </div>
+      <div class="row">
+        <div class="card" id="estado-card">
+          <div class="card-title">Inscritos por Estado</div>
+          <div id="estado-chart">${svgBar(estadoData,{w:700,h:Math.max(260,estadoData.length*30),horizontal:true,selectedName:filterEstado,onClickData:true})}</div>
+        </div>
+        <div class="card" style="min-width:300px;max-width:380px;">
+          <div class="card-title">Top 10 Escolas</div>
+          ${top10.map((e,i)=>`
+            <div class="top10-item" style="background:${i===0?"#F0F4FF":C.gray};">
+              <span style="font-size:12px;font-weight:700;color:${C.muted};min-width:22px;">#${i+1}</span>
+              <div style="flex:1;min-width:0;">
+                <div style="font-size:12px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${e.escola}</div>
+                <div style="font-size:10px;color:${C.muted};">${e.estado}</div>
+              </div>
+              <span class="tag" style="background:${e.tipo==="Privada"?C.orange+"22":C.blue+"22"};color:${e.tipo==="Privada"?C.orange:C.blue};">${e.tipo}</span>
+              <span style="font-size:13px;font-weight:700;min-width:44px;text-align:right;">${e.total.toLocaleString("pt-BR")}</span>
+            </div>`).join("")}
+        </div>
+      </div>`;
+
+    document.getElementById("estado-chart").querySelectorAll("rect[data-name]").forEach(el=>{
+      el.addEventListener("click",()=>{
+        const name=el.getAttribute("data-name");
+        filterEstado=filterEstado===name?"Todos":name;
+        document.getElementById("filter-estado").value=filterEstado;
+        updateClearBtn();render();
+      });
+    });
+  }
+
+  if(activeTab==="tabela"){
+    const tableRows=rows.filter(r=>!search||r.escola.toLowerCase().includes(search.toLowerCase())||r.estado.toLowerCase().includes(search.toLowerCase()));
+    document.getElementById("tab-tabela").innerHTML=`
+      <div class="card">
+        <div class="card-title">Todas as entradas (${tableRows.length})
+          <input class="search-input" placeholder="Buscar escola ou estado..." value="${search}" id="search-input"/>
+        </div>
+        <div style="overflow-x:auto;">
+          <table>
+            <thead><tr>
+              <th>Data</th><th>Escola</th><th>Estado</th><th>Tipo</th><th>Etapa</th><th class="right">Inscritos</th>
+            </tr></thead>
+            <tbody>${tableRows.map((r)=>`<tr>
+              <td style="color:${C.muted};white-space:nowrap;">${r.data}</td>
+              <td style="max-width:240px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:500;">${r.escola}</td>
+              <td style="color:${C.muted};white-space:nowrap;">${r.estado}</td>
+              <td><span class="tag" style="background:${r.tipo==="Privada"?C.orange+"22":C.blue+"22"};color:${r.tipo==="Privada"?C.orange:C.blue};">${r.dep.replace("Pública ","")}</span></td>
+              <td style="color:${C.muted};white-space:nowrap;">${r.etapa}</td>
+              <td class="right" style="font-weight:700;">${r.total.toLocaleString("pt-BR")}</td>
+            </tr>`).join("")}
+            </tbody>
+          </table>
+          ${tableRows.length===0?'<div style="text-align:center;padding:32px;color:#8890A6;">Nenhuma escola encontrada.</div>':""}
+        </div>
+      </div>`;
+    document.getElementById("search-input").addEventListener("input",e=>{search=e.target.value;render();});
+  }
+
+  document.getElementById("footer").textContent=`${rows.length} escolas deferidas · ${totalInsc.toLocaleString("pt-BR")} inscritos · ${nEstados} estados · OBBS 2026 · encerramento ${ENCERRAMENTO}`;
+}
+
+function updateClearBtn(){
+  const active=filterEstado!=="Todos"||filterDep!=="Todos"||filterEtapa!=="Todos";
+  document.getElementById("clear-btn").style.display=active?"inline-block":"none";
+}
+
+const estados=[...new Set(ALL_ROWS.map(r=>r.estado))].sort();
+const deps=[...new Set(ALL_ROWS.map(r=>r.dep))].sort();
+const esel=document.getElementById("filter-estado");
+estados.forEach(e=>{const o=document.createElement("option");o.value=e;o.textContent=e;esel.appendChild(o);});
+const dsel=document.getElementById("filter-dep");
+deps.forEach(d=>{const o=document.createElement("option");o.value=d;o.textContent=d;dsel.appendChild(o);});
+
+esel.addEventListener("change",e=>{filterEstado=e.target.value;updateClearBtn();render();});
+dsel.addEventListener("change",e=>{filterDep=e.target.value;updateClearBtn();render();});
+document.getElementById("filter-etapa").addEventListener("change",e=>{filterEtapa=e.target.value;updateClearBtn();render();});
+document.getElementById("clear-btn").addEventListener("click",()=>{
+  filterEstado="Todos";filterDep="Todos";filterEtapa="Todos";
+  esel.value="Todos";dsel.value="Todos";document.getElementById("filter-etapa").value="Todos";
+  updateClearBtn();render();
+});
+document.querySelectorAll(".tab-btn").forEach(btn=>{
+  btn.addEventListener("click",()=>{
+    activeTab=btn.dataset.tab;
+    document.querySelectorAll(".tab-btn").forEach(b=>b.classList.remove("active"));
+    btn.classList.add("active");
+    ["overview","tabela"].forEach(t=>document.getElementById("tab-"+t).style.display=t===activeTab?"block":"none");
+    render();
+  });
+});
+
+render();
+</script>
+</body>
+</html>
