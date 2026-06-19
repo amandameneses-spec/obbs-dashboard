@@ -89,7 +89,7 @@ tr:nth-child(even) td{background:#FAFBFC;}
 <script>
 const C={navy:"#161A32",blue:"#437FB7",red:"#E74E37",orange:"#F3A54C",white:"#FFFFFF",gray:"#F4F5F8",muted:"#8890A6",green:"#2D7A4F",light:"#E8EAF0"};
 const ENCERRAMENTO="31/07/2026";
-const ATUALIZACAO="15/06/2026";
+const ATUALIZACAO="17/06/2026";
 
 const RAW=[
   ["20/05","Maranhão","Pública (Estadual)","Colégio Militar Tiradentes III","Médio",3],
@@ -104,6 +104,14 @@ const RAW=[
   ["28/05","Amazonas","Pública (Estadual)","Escola Estadual Maria Calderaro","Médio",1],
   ["29/05","Rio de Janeiro","Privada","Colégio pH","Fundamental e Médio",1],
   ["04/06","Ceará","Pública (Municipal)","EEFTI Professora Maria Heraclides Lucena Miranda","Fundamental",68],
+  ["08/06","São Paulo","Privada","Centro Educacional SESI Nº 433","Médio",20],
+  ["08/06","Goiás","Privada","Escola SESI Catalão","Médio",10],
+  ["15/06","Ceará","Pública (Estadual)","EEEP Antonio Rodrigues de Oliveira","Médio",84],
+  ["15/06","Santa Catarina","Pública (Federal)","IFC - Campus Ibirama","Médio",3],
+  ["15/06","Rio de Janeiro","Privada","Escola FIRJAN SESI Barra Mansa","Médio",69],
+  ["15/06","Tocantins","Privada","Criativando Espaço Educacional","Fundamental e Médio",48],
+  ["15/06","São Paulo","Privada","Poliedro Colégio - São Paulo","Fundamental e Médio",1329],
+  ["17/06","Piauí","Pública (Estadual)","CETI Professor Felismino Freitas","Médio",240],
 ];
 
 const ALL_ROWS=RAW.map(([data,estado,dep,escola,etapa,total])=>{
@@ -236,7 +244,7 @@ function diasRestantes(){
 }
 
 function buildTimeline(rows){
-  const order=["20/05","21/05","22/05","25/05","26/05","28/05","29/05","04/06"];
+  const order=["20/05","21/05","22/05","25/05","26/05","28/05","29/05","04/06","08/06","15/06","17/06"];
   const byDate={};order.forEach(d=>byDate[d]=0);
   rows.forEach(r=>{if(byDate[r.data]!==undefined)byDate[r.data]+=r.total;});
   const daily=Object.entries(byDate).filter(([,v])=>v>0).map(([name,value])=>({name,value}));
