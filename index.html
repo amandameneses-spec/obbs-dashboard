@@ -89,7 +89,7 @@ tr:nth-child(even) td{background:#FAFBFC;}
 <script>
 const C={navy:"#161A32",blue:"#437FB7",red:"#E74E37",orange:"#F3A54C",white:"#FFFFFF",gray:"#F4F5F8",muted:"#8890A6",green:"#2D7A4F",light:"#E8EAF0"};
 const ENCERRAMENTO="31/07/2026";
-const ATUALIZACAO="17/06/2026";
+const ATUALIZACAO="06/07/2026";
 
 const RAW=[
   ["20/05","Maranhão","Pública (Estadual)","Colégio Militar Tiradentes III","Médio",3],
@@ -100,18 +100,72 @@ const RAW=[
   ["25/05","Maranhão","Pública (Estadual)","IEMA Prof.ª Graça Saraiva Barroso","Médio",7],
   ["26/05","Piauí","Pública (Estadual)","CETI Escola Família Agrícola Baixão do Carlos","Médio",65],
   ["28/05","Ceará","Pública (Estadual)","EEMTI Tiradentes","Médio",1],
-  ["28/05","Piauí","Pública (Estadual)","CETI Professor Antonio Tarciso Pereira e Silva","Médio",18],
   ["28/05","Amazonas","Pública (Estadual)","Escola Estadual Maria Calderaro","Médio",1],
-  ["29/05","Rio de Janeiro","Privada","Colégio pH","Fundamental e Médio",1],
-  ["04/06","Ceará","Pública (Municipal)","EEFTI Professora Maria Heraclides Lucena Miranda","Fundamental",68],
+  ["29/05","Rio de Janeiro","Privada","Colégio pH","Médio",1],
   ["08/06","São Paulo","Privada","Centro Educacional SESI Nº 433","Médio",20],
   ["08/06","Goiás","Privada","Escola SESI Catalão","Médio",10],
-  ["15/06","Ceará","Pública (Estadual)","EEEP Antonio Rodrigues de Oliveira","Médio",84],
+  ["09/06","São Paulo","Privada","Objetivo Centro Educacional do Litoral VI","Médio",1],
+  ["11/06","Ceará","Pública (Estadual)","Colégio Estadual Liceu do Ceará EEMTI","Médio",1],
+  ["14/06","São Paulo","Privada","Colégio Objetivo Peruíbe","Médio",1],
+  ["15/06","Ceará","Pública (Estadual)","EEEP Antonio Rodrigues de Oliveira","Médio",83],
   ["15/06","Santa Catarina","Pública (Federal)","IFC - Campus Ibirama","Médio",3],
   ["15/06","Rio de Janeiro","Privada","Escola FIRJAN SESI Barra Mansa","Médio",69],
-  ["15/06","Tocantins","Privada","Criativando Espaço Educacional","Fundamental e Médio",48],
-  ["15/06","São Paulo","Privada","Poliedro Colégio - São Paulo","Fundamental e Médio",1329],
-  ["17/06","Piauí","Pública (Estadual)","CETI Professor Felismino Freitas","Médio",240],
+  ["15/06","Tocantins","Privada","Criativando Espaço Educacional","Médio",48],
+  ["15/06","São Paulo","Privada","Poliedro Colégio - São Paulo","Médio",1329],
+  ["16/06","São Paulo","Pública (Estadual)","ETEC de Embu","Médio",1],
+  ["16/06","Minas Gerais","Pública (Estadual)","Escola Estadual Maria Lina de Jesus","Médio",1],
+  ["17/06","Piauí","Pública (Estadual)","CETI Professor Felismino Freitas","Médio",238],
+  ["17/06","Ceará","Pública (Estadual)","EEM José Matias Sampaio","Médio",29],
+  ["17/06","Ceará","Pública (Municipal)","EEB Professora Maria Heraclides Lucena Miranda","Fundamental",61],
+  ["17/06","São Paulo","Privada","Sistema Educacional Quintal","Médio",1],
+  ["17/06","Piauí","Pública (Estadual)","CETI Professor Antonio Tarciso Pereira e Silva","Médio",18],
+  ["17/06","Alagoas","Pública (Estadual)","Escola Estadual Rocha Cavalcanti","Médio",2],
+  ["17/06","Mato Grosso do Sul","Pública (Estadual)","EE Cívico-Militar Marçal de Souza Tupã-Y","Médio",1],
+  ["18/06","Minas Gerais","Pública (Estadual)","Escola Estadual Dom Helvécio","Fundamental",1],
+  ["18/06","Minas Gerais","Pública (Estadual)","Escola Estadual Cônego Osvaldo Lustosa","Médio",138],
+  ["19/06","São Paulo","Pública (Estadual)","Escola Estadual Prof. Humberto Victorazzo","Médio",1],
+  ["19/06","Rio Grande do Sul","Privada","Colégio Mauá","Médio",3],
+  ["22/06","São Paulo","Pública (Municipal)","ITB Professor Munir José","Médio",2],
+  ["22/06","Minas Gerais","Pública (Estadual)","Escola Estadual Elza Mendonça Fouly","Médio",25],
+  ["22/06","Distrito Federal","Privada","Único Educacional","Médio",1],
+  ["23/06","Maranhão","Privada","Escola Crescimento","Médio",1],
+  ["23/06","Pará","Pública (Estadual)","EEEFM Manoel Sabino da Silva","Médio",1],
+  ["23/06","Rio Grande do Sul","Privada","Colégio Israelita Brasileiro","Médio",8],
+  ["24/06","Ceará","Pública (Estadual)","EEMTI Jenny Gomes","Médio",1],
+  ["24/06","Piauí","Pública (Estadual)","CETI Professora Maria de Lourdes Rebêlo","Médio",43],
+  ["25/06","Piauí","Pública (Estadual)","CETI Moisaniel Alves de Sousa","Médio",77],
+  ["25/06","Ceará","Pública (Federal)","IFCE - Campus Iguatu","Médio",104],
+  ["25/06","Minas Gerais","Privada","Colégio Santo Agostinho","Médio",1],
+  ["26/06","São Paulo","Privada","Colégio FECAP","Médio",1],
+  ["26/06","São Paulo","Privada","Liceu Jardim","Médio",76],
+  ["26/06","Pernambuco","Privada","Colégio Completude","Médio",945],
+  ["29/06","São Paulo","Privada","Colégio Agostiniano São José","Médio",1],
+  ["29/06","São Paulo","Pública (Estadual)","Porfírio de Alcântara Pimentel Capitão","Médio",1],
+  ["29/06","São Paulo","Privada","Colégio Objetivo Penha","Médio",18],
+  ["30/06","Ceará","Pública (Estadual)","EEEP Pedro de Queiroz Lima","Médio",535],
+  ["30/06","São Paulo","Privada","Instituto Educacional de Americana","Médio",64],
+  ["30/06","São Paulo","Privada","Colégio Amorim","Médio",113],
+  ["30/06","Rio de Janeiro","Privada","Colégio São Lucas","Fundamental",1],
+  ["30/06","Rio Grande do Sul","Pública (Estadual)","EEEM São Francisco de Assis","Médio",2],
+  ["30/06","Minas Gerais","Privada","Escola Educação Criativa","Médio",108],
+  ["01/07","São Paulo","Pública (Estadual)","E.E Carlos Barozzi","Médio",3],
+  ["01/07","Maranhão","Pública (Estadual)","Colégio Militar Tiradentes V","Médio",619],
+  ["01/07","Paraná","Privada","Colégio SESI da Indústria","Médio",25],
+  ["01/07","Rio de Janeiro","Privada","Escola SESC de Ensino Médio","Médio",47],
+  ["01/07","São Paulo","Pública (Federal)","IFSP - São José dos Campos","Médio",8],
+  ["01/07","Pará","Pública (Municipal)","EMEF Dr Benedito Maia","Fundamental",1],
+  ["01/07","Minas Gerais","Privada","Colégio Adventista do Buritis","Médio",72],
+  ["02/07","São Paulo","Privada","Escola São José de Bastos","Médio",28],
+  ["03/07","São Paulo","Pública (Estadual)","EE Valentim Gentil","Médio",25],
+  ["03/07","São Paulo","Pública (Estadual)","E.E Dr. Willian Amin","Médio",6],
+  ["03/07","Pernambuco","Pública (Estadual)","EREM Azarias Salgado","Médio",33],
+  ["03/07","São Paulo","Pública (Estadual)","E.E. Prof. Martinho Sylvio Bizutti","Médio",15],
+  ["03/07","São Paulo","Pública (Estadual)","EE Professora Nena Giannasi Buck","Fundamental",1],
+  ["03/07","Minas Gerais","Pública (Estadual)","Escola Estadual Alda Mota Batista","Médio",10],
+  ["03/07","São Paulo","Pública (Federal)","IFSP - Campus Sertãozinho","Médio",6],
+  ["04/07","Tocantins","Privada","Colégio Selletus","Médio",422],
+  ["05/07","São Paulo","Pública (Estadual)","ETEC Professora Anna de Oliveira Ferraz","Médio",60],
+  ["06/07","Minas Gerais","Privada","Escola SESI General Onésimo Becker de Araújo","Médio",7],
 ];
 
 const ALL_ROWS=RAW.map(([data,estado,dep,escola,etapa,total])=>{
@@ -244,7 +298,7 @@ function diasRestantes(){
 }
 
 function buildTimeline(rows){
-  const order=["20/05","21/05","22/05","25/05","26/05","28/05","29/05","04/06","08/06","15/06","17/06"];
+  const order=["20/05","21/05","22/05","25/05","26/05","28/05","29/05","08/06","09/06","11/06","14/06","15/06","16/06","17/06","18/06","19/06","22/06","23/06","24/06","25/06","26/06","29/06","30/06","01/07","02/07","03/07","04/07","05/07","06/07"];
   const byDate={};order.forEach(d=>byDate[d]=0);
   rows.forEach(r=>{if(byDate[r.data]!==undefined)byDate[r.data]+=r.total;});
   const daily=Object.entries(byDate).filter(([,v])=>v>0).map(([name,value])=>({name,value}));
